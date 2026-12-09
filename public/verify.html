@@ -22,5 +22,20 @@ code{background:#0d2935;padding:2px 6px;border-radius:6px;color:#8af5ff}
 <ul><li>Continue with Discord to complete server verification.</li>
 <li>Zenvyx receives your Discord account identity and the permissions shown on the Discord consent screen.</li>
 <li>You can revoke access any time in Discord → User Settings → Authorized Apps.</li></ul>
-<a class="btn" id="go" href="#">Continue with Discord</a></main>
-<script>const p=new URLSearchParams(location.search),g=p.get("guild")||"";if(!/^\\d{5,25}$/.test(g)){document.getElementById("go").style.display="none";document.getElementById("t").textContent="Invalid verification link";}else{document.getElementById("go").href="/api/start?guild="+encodeURIComponent(g);const n=p.get("name");if(n)document.getElementById("t").textContent="Verify for "+n.slice(0,60);}</script></body></html>
+<p class="sub" id="status" aria-live="polite">Preparing your secure Discord verification…</p></main>
+<script>
+const params = new URLSearchParams(location.search);
+const pathMatch = location.pathname.match(/^\/verify\/(\d{5,25})\/?$/);
+const guild = params.get("guild") || (pathMatch && pathMatch[1]) || "";
+const title = document.getElementById("t");
+const status = document.getElementById("status");
+if (!/^\d{5,25}$/.test(guild)) {
+  title.textContent = "Invalid verification link";
+  status.textContent = "This link is incomplete or invalid. Please request a new verification link in Discord.";
+} else {
+  const serverName = params.get("name");
+  if (serverName) title.textContent = "Verify for " + serverName.slice(0, 60);
+  status.textContent = "Redirecting to Discord securely…";
+  window.location.replace("/api/start?guild=" + encodeURIComponent(guild));
+}
+</script></body></html>
